@@ -24,8 +24,23 @@ namespace UniversidadApp.Repositories
 
         public int Insertar(Estudiante estudiante)
         {
-            throw new NotImplementedException();
-        }
+            using (SqlConnection conexion = new SqlConnection(_connString))
+            {
+                string query = "INSERT INTO Estudiante (Nombre, Apellido, Correo) VALUES (@Nombre, @Apellido, @Correo)";
+
+                using (SqlCommand comando = new SqlCommand(query, conexion))
+                {
+                    comando.Parameters.AddWithValue("@Nombre", estudiante.Nombre);
+                    comando.Parameters.AddWithValue("@Apellido", estudiante.Apellido);
+                    comando.Parameters.AddWithValue("@Correo", estudiante.Correo);
+
+                    conexion.Open();
+
+                    return comando.ExecuteNonQuery();
+                }
+            }
+        } 
+
 
         public List<Estudiante> ObtenerTodos()
         {

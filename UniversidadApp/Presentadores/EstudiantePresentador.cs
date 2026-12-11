@@ -30,5 +30,43 @@ namespace UniversidadApp.Presentadores
                 _vista.MostrarError("Ocurrió un error: " + ex.Message);
             }
         }
+
+        public void RegistrarEstudiante(string nombre, string apellido, string correo)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(nombre) ||
+                    string.IsNullOrWhiteSpace(apellido) ||
+                    string.IsNullOrWhiteSpace(correo))
+                {
+                    _vista.MostrarError("Complete todos los campos.");
+                    return;
+                }
+
+                Estudiante estudiante = new Estudiante
+                {
+                    Nombre = nombre,
+                    Apellido = apellido,
+                    Correo = correo
+                };
+
+                int resultado = _repository.Insertar(estudiante);
+
+                if (resultado > 0)
+                {
+                    _vista.MostrarExito("Estudiante registrado correctamente.");
+                    _vista.LimpiarFormularioRegistro();
+                    CargarEstudiantes();
+                }
+                else
+                {
+                    _vista.MostrarError("No se pudo registrar el estudiante.");
+                }
+            }
+            catch (Exception ex)
+            {
+                _vista.MostrarError("Ocurrió un error: " + ex.Message);
+            }
+        }
     }
 }
